@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انبارگردان من</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1976d2">
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <style>
+    body { font-family: sans-serif; background:#f5f5f5; padding:12px; margin:0 }
+    h1 { text-align:center; font-size:18px }
+    .card { background:#fff; padding:12px; margin-bottom:12px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.1) }
+    label { font-size:14px }
+    input, button { width:100%; padding:8px; margin-top:6px; font-size:15px }
+    button { background:#1976d2; color:#fff; border:none; border-radius:8px }
+    button.secondary { background:#555 }
+  </style>
+</head>
+<body>
+
+<h1>📦 انبارگردان من</h1>
+
+<div class="card">
+  <div id="reader"></div>
+  <button onclick="startScanner()">📷 شروع اسکن</button>
+</div>
+
+<div class="card">
+  <label>کد کالا</label>
+  <input id="itemCode" readonly>
+
+  <label>نام کالا</label>
+  <input id="itemName" readonly>
+
+  <label>گروه کالا</label>
+  <input id="itemGroup" readonly>
+
+  <label>تعداد شمارش</label>
+  <input id="itemQty" type="number">
+
+  <button onclick="saveItem()">💾 ذخیره</button>
+</div>
+
+<div class="card">
+  <label>آپلود اکسل کالاها</label>
+  <input type="file" accept=".xlsx" onchange="loadItemsExcel(event)">
+</div>
+
+<div class="card">
+  <label>جستجوی کد یا نام کالا</label>
+  <input id="searchInput" placeholder="کد یا نام کالا">
+  <button onclick="searchButtonClick()">🔍 جستجو</button>
+</div>
+
+<div class="card">
+  <h3>📋 لیست شمارش شده‌ها</h3>
+  <div id="list"></div>
+</div>
+
+<div class="card">
+  <button class="secondary" onclick="exportExcel()">⬇️ خروجی اکسل</button>
+  <button class="secondary" onclick="clearData()">🗑️ پاک کردن اطلاعات</button>
+</div>
+
+<audio id="beep" preload="auto">
+  <source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg">
+</audio>
+
+<script src="app.js"></script>
+</body>
+</html>
